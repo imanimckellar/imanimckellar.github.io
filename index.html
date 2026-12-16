@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Malachi McKellar | Computer Science, UMBC</title>
+  <meta name="description" content="Portfolio of Malachi McKellar, a Computer Science major at UMBC (class of 2027) interested in AI, robotics, and systems programming.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Malachi McKellar</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#links">Links</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Introduction -->
+  <div class="intro">
+    <div class="wrap">
+      <p class="eyebrow">Computer Science &middot; UMBC &middot; Class of 2027</p>
+      <h1>Malachi McKellar</h1>
+      <p class="lead">I study Computer Science at the University of Maryland, Baltimore County (UMBC). I am interested in AI and robotics, and in the C and C++ systems programming that sits underneath them.</p>
+      <div class="buttons">
+        <a class="btn" href="#projects">See my projects</a>
+        <a class="btn secondary" href="#resume">Resume</a>
+        <a class="btn secondary" href="#contact">Contact me</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p>I am a Computer Science major at UMBC, expected to graduate in 2027. I transferred to UMBC from Morgan State University. My coursework includes data structures and algorithms, operating systems (CMSC 421), and database management (CMSC 461), and I am considering adding the AI and machine learning track.</p>
+      <p>My technical interests are in low-level and data-focused software. This fall I wrote a Unix-style shell in C, and in the same operating systems course I worked on Linux kernel programming, including system calls and a loadable kernel module. In my database course I built an application on MySQL and Jupyter notebooks. I have also built a C++ checkers engine and Roblox games in Luau.</p>
+      <p>I am looking for a software engineering internship at a company working in AI or robotics. The work I want to do is C and C++ systems code, data pipelines, and tooling that other engineers depend on, with a chance to build my machine learning background alongside it.</p>
+
+      <div class="facts">
+        <div class="fact"><b>Degree</b>B.S. Computer Science, UMBC</div>
+        <div class="fact"><b>Expected graduation</b>2027</div>
+        <div class="fact"><b>Looking for</b>Software engineering internships in AI and robotics</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="wrap">
+      <h2>Featured projects</h2>
+
+      <article class="project" id="shell">
+        <span class="tag">Course project &middot; CMSC 421, Operating Systems</span>
+        <h3>Simple Shell in C</h3>
+        <p>A command-line shell for Linux, written from scratch in C. It reads a line, decides whether it is a built-in command or an external program, and runs it, the same basic loop that Bash follows.</p>
+        <dl>
+          <dt>Tools and languages</dt>
+          <dd>C, GCC, Make, Valgrind, Debian Linux (in a virtual machine), Git and GitHub</dd>
+          <dt>What the work involved</dt>
+          <dd>
+            <ul>
+              <li>Parsing each input line into a command and its arguments</li>
+              <li>Three built-in commands: <code>exit</code>, <code>history</code>, and <code>procread</code>, which reads from the Linux <code>/proc</code> file system</li>
+              <li>Running external programs by creating a child process with <code>fork()</code>, loading the program with <code>exec</code>, and waiting for it with <code>waitpid()</code></li>
+              <li>Testing the builds, built-ins, and process handling, and checking for memory errors with Valgrind</li>
+            </ul>
+          </dd>
+          <dt>My role</dt>
+          <dd>Sole developer. This was an individual project.</dd>
+        </dl>
+        <figure>
+          <svg viewBox="0 0 760 240" role="img" aria-labelledby="shellTitle">
+            <title id="shellTitle">Design of the shell: read a line, parse it, run a built-in directly or fork a child that executes the program while the parent waits, then return to the prompt.</title>
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/>
+              </marker>
+            </defs>
+            <g font-family="system-ui, Arial, sans-serif" font-size="15" text-anchor="middle">
+              <rect x="10" y="20" width="190" height="64" rx="10" fill="#eaf1fc" stroke="#1f5fbf"/>
+              <text x="105" y="46">Show prompt and</text>
+              <text x="105" y="66">read a line</text>
+
+              <rect x="285" y="20" width="190" height="64" rx="10" fill="#eaf1fc" stroke="#1f5fbf"/>
+              <text x="380" y="46">Split the line into a</text>
+              <text x="380" y="66">command and arguments</text>
+
+              <rect x="560" y="20" width="190" height="64" rx="10" fill="#eaf1fc" stroke="#1f5fbf"/>
+              <text x="655" y="46">Is it a built-in?</text>
+              <text x="655" y="66">exit, history, procread</text>
+
+              <rect x="285" y="150" width="190" height="64" rx="10" fill="#ffffff" stroke="#5b6675"/>
+              <text x="380" y="176">Yes: run it inside</text>
+              <text x="380" y="196">the shell itself</text>
+
+              <rect x="560" y="150" width="190" height="64" rx="10" fill="#ffffff" stroke="#5b6675"/>
+              <text x="655" y="170">No: fork() a child;</text>
+              <text x="655" y="188">child runs exec,</text>
+              <text x="655" y="206">parent calls waitpid()</text>
+
+              <rect x="10" y="150" width="190" height="64" rx="10" fill="#ffffff" stroke="#5b6675"/>
+              <text x="105" y="176">Back to the prompt</text>
+              <text x="105" y="196">for the next line</text>
+            </g>
+            <g stroke="#5b6675" stroke-width="2" fill="none">
+              <line x1="200" y1="52" x2="283" y2="52" marker-end="url(#arr)"/>
+              <line x1="475" y1="52" x2="558" y2="52" marker-end="url(#arr)"/>
+              <line x1="600" y1="84" x2="420" y2="148" marker-end="url(#arr)"/>
+              <line x1="655" y1="84" x2="655" y2="148" marker-end="url(#arr)"/>
+              <line x1="285" y1="182" x2="202" y2="182" marker-end="url(#arr)"/>
+              <path d="M655,214 L655,226 L105,226 L105,216" marker-end="url(#arr)"/>
+            </g>
+            <g font-family="system-ui, Arial, sans-serif" font-size="13" fill="#5b6675">
+              <text x="480" y="112">yes</text>
+              <text x="664" y="122">no</text>
+            </g>
+          </svg>
+          <figcaption>Simplified design of the shell's main loop.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project" id="database">
+        <span class="tag">Course project &middot; CMSC 461, Database Management Systems</span>
+        <h3>Wonderland Elections Database Application</h3>
+        <p>A database application for the course's Wonderland elections scenario. It stores election data in relational tables and answers questions about it with SQL, with results shown in Jupyter notebooks. The project was delivered in milestones across the semester.</p>
+        <dl>
+          <dt>Tools and languages</dt>
+          <dd>MySQL, SQL, Python, Jupyter notebooks</dd>
+          <dt>What the work involved</dt>
+          <dd>
+            <ul>
+              <li>Working with relational tables that hold the elections data</li>
+              <li>Writing SQL queries that answer questions about the data</li>
+              <li>Connecting MySQL to Jupyter notebooks so the queries and their results sit together</li>
+              <li>Submitting the work in stages, with each milestone building on the last</li>
+            </ul>
+          </dd>
+          <dt>My role</dt>
+          <dd>Student developer, responsible for the database and the notebooks I submitted.</dd>
+        </dl>
+      </article>
+
+      <article class="project" id="checkers">
+        <span class="tag">Programming project &middot; C++</span>
+        <h3>Checkers Game Engine</h3>
+        <p>The back end of a two-player checkers game written in C++. It keeps track of the board and enforces the rules of checkers, so a front end only has to display the game.</p>
+        <dl>
+          <dt>Tools and languages</dt>
+          <dd>C++, Valgrind</dd>
+          <dt>What the work involved</dt>
+          <dd>
+            <ul>
+              <li>Representing the board as a 2D array and updating it after each move</li>
+              <li>Enforcing the rules of checkers</li>
+              <li>Running the engine under Valgrind to confirm it handles memory safely</li>
+            </ul>
+          </dd>
+          <dt>My role</dt>
+          <dd>I built the core back end of the application.</dd>
+        </dl>
+      </article>
+
+      <article class="project" id="blackwood">
+        <span class="tag">Personal project &middot; Roblox</span>
+        <h3>Blackwood: Co-op Ghost-Hunting Horror Game</h3>
+        <p>A cooperative horror game for Roblox in which a team of players investigates a haunted location, gathers clues about the ghost, and tries to survive its attacks.</p>
+        <dl>
+          <dt>Tools and languages</dt>
+          <dd>Luau, Roblox Studio, Git and GitHub</dd>
+          <dt>What the work involved</dt>
+          <dd>
+            <ul>
+              <li>A ghost whose behavior is controlled by an AI state machine</li>
+              <li>UV flashlight clues, a sanity system, and haunting events</li>
+              <li>Reserved-server matchmaking so teams play together</li>
+            </ul>
+          </dd>
+          <dt>My role</dt>
+          <dd>Developer. <a href="https://github.com/imanimckellar/blackwood-roblox">View the repository on GitHub</a>.</dd>
+        </dl>
+      </article>
+
+      <article class="project" id="sword-toss">
+        <span class="tag">Personal project &middot; Roblox</span>
+        <h3>Sword Toss: Sword-Throwing Simulator</h3>
+        <p>A Roblox simulator in which players throw swords, progress through worlds, and compete on leaderboards.</p>
+        <dl>
+          <dt>Tools and languages</dt>
+          <dd>Luau, Roblox Studio, Git and GitHub</dd>
+          <dt>What the work involved</dt>
+          <dd>
+            <ul>
+              <li>Three worlds, with gameplay logic that runs on the server so players cannot cheat</li>
+              <li>Saving player progress with Roblox DataStores</li>
+              <li>Pets, rebirths, mini-games, and global leaderboards</li>
+            </ul>
+          </dd>
+          <dt>My role</dt>
+          <dd>Developer. <a href="https://github.com/imanimckellar/sword-toss-roblox">View the repository on GitHub</a>.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skill-grid">
+        <div class="fact"><b>Languages</b>
+          <ul><li>C and C++</li><li>Python</li><li>Java</li><li>SQL</li><li>Luau</li><li>HTML and CSS</li></ul>
+        </div>
+        <div class="fact"><b>Tools</b>
+          <ul><li>Linux and Bash</li><li>Git and GitHub</li><li>MySQL and Jupyter</li><li>Valgrind and Make</li></ul>
+        </div>
+        <div class="fact"><b>Topics</b>
+          <ul><li>Data structures and algorithms</li><li>Operating systems</li><li>Databases</li><li>Game design</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume -->
+  <section id="resume">
+    <div class="wrap">
+      <h2>Resume</h2>
+      <h3>Education</h3>
+      <div class="job">
+        <strong>B.S. in Computer Science</strong>, University of Maryland, Baltimore County (UMBC)<br>
+        <span class="when">Expected graduation: 2027. Transferred from Morgan State University.</span>
+      </div>
+
+      <h3>Experience</h3>
+      <div class="job">
+        <strong>Data Analyst Intern</strong>, Umoh Law Firm, New York, NY<br>
+        <span class="when">June 2023 to August 2023</span>
+        <ul>
+          <li>Compiled data on clients and cases, including their locations, for attorneys</li>
+          <li>Reviewed and verified employment, medical, and internal and external records</li>
+          <li>Filed legal documents in courts for an average of 20 cases a week</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GitHub and LinkedIn -->
+  <section id="links">
+    <div class="wrap">
+      <h2>GitHub and LinkedIn</h2>
+      <ul class="link-list">
+        <li><a href="https://github.com/imanimckellar">GitHub: github.com/imanimckellar</a></li>
+        <li><a href="https://www.linkedin.com/in/malachi-mckellar-008bb7292/">LinkedIn: Malachi McKellar</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>The best way to reach me is my school email.</p>
+      <p><a class="btn" href="mailto:m484@umbc.edu">m484@umbc.edu</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Malachi McKellar &middot; Last updated December 2026</div>
+</footer>
+
+</body>
+</html>
