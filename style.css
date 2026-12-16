@@ -1,0 +1,123 @@
+:root {
+  --bg: #ffffff;
+  --text: #1c2430;
+  --muted: #5b6675;
+  --line: #e2e6ec;
+  --accent: #1f5fbf;
+  --accent-soft: #eaf1fc;
+  --card: #f7f9fc;
+  --max: 860px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.65;
+  font-size: 17px;
+}
+
+a { color: var(--accent); }
+a:hover { text-decoration: none; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+/* Header / nav */
+header.site {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--line);
+}
+header.site .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  flex-wrap: wrap;
+}
+.brand { font-weight: 700; color: var(--text); text-decoration: none; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; flex-wrap: wrap; }
+nav a { text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; }
+nav a:hover { color: var(--accent); }
+
+/* Intro */
+.intro { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+.intro .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 14px; margin: 0 0 8px; }
+.intro h1 { font-size: 46px; line-height: 1.1; margin: 0 0 14px; }
+.intro .lead { font-size: 20px; color: var(--muted); max-width: 640px; margin: 0 0 26px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+.btn.secondary { background: #fff; color: var(--accent); }
+.btn:hover { filter: brightness(0.94); }
+
+/* Sections */
+section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+section h2 { font-size: 28px; margin: 0 0 20px; }
+section h3 { font-size: 20px; margin: 0 0 8px; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 22px; }
+.fact { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.fact b { display: block; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+
+/* Projects */
+.project {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px 26px;
+  margin-bottom: 22px;
+}
+.project .tag { display: inline-block; font-size: 13px; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 10px; font-weight: 600; margin-bottom: 10px; }
+.project p { margin: 0 0 12px; }
+.project dl { margin: 14px 0 0; }
+.project dt { font-weight: 700; margin-top: 12px; }
+.project dd { margin: 2px 0 0; }
+.project ul { margin: 6px 0 0; padding-left: 22px; }
+.project figure { margin: 18px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.project figure svg { width: 100%; height: auto; display: block; }
+.project figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+/* Skills */
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.skill-grid .fact ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* Resume */
+.job { margin-bottom: 18px; }
+.job .when { color: var(--muted); font-size: 15px; }
+
+/* Links list */
+.link-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.link-list a { font-weight: 600; }
+
+footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .intro { padding: 48px 0 40px; }
+  .intro h1 { font-size: 34px; }
+  .intro .lead { font-size: 18px; }
+  header.site .wrap { padding-top: 8px; padding-bottom: 8px; }
+  .project { padding: 18px; }
+}
+
+@media print {
+  header.site { position: static; }
+}
